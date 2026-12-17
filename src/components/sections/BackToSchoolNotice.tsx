@@ -1,6 +1,7 @@
 import { useState } from 'react';
-import { CalendarDays, Backpack, Sparkles } from 'lucide-react';
-import { Container, Reveal } from '@/components/ui';
+import { CalendarDays, Backpack, Sparkles, ArrowRight } from 'lucide-react';
+import { Container, Button, Reveal } from '@/components/ui';
+import { useEnrollmentModal } from '@/hooks/useEnrollmentModal';
 import { BACK_TO_SCHOOL } from '@/constants/schoolCalendar';
 
 /**
@@ -8,6 +9,7 @@ import { BACK_TO_SCHOOL } from '@/constants/schoolCalendar';
  * então não precisa ser removido à mão.
  */
 export function BackToSchoolNotice() {
+  const { openEnrollment } = useEnrollmentModal();
   const [expired] = useState(() => {
     const endOfDay = new Date(BACK_TO_SCHOOL.date);
     endOfDay.setHours(23, 59, 59, 999);
@@ -71,6 +73,17 @@ export function BackToSchoolNotice() {
               volta para começar o ano letivo com energia, novidades e muita vontade de aprender.
             </p>
           </div>
+
+          <Button
+            type="button"
+            variant="secondary"
+            size="lg"
+            className="w-full shrink-0 justify-center sm:ml-auto sm:w-auto"
+            icon={<ArrowRight className="h-4 w-4" />}
+            onClick={() => openEnrollment({ origin: 'home-aviso-volta-as-aulas' })}
+          >
+            Matricule-se
+          </Button>
         </Reveal>
       </Container>
     </section>
