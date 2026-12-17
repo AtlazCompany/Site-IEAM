@@ -25,7 +25,6 @@ export const GRADE_OPTIONS_BY_LEVEL: Record<EducationLevelId, string[]> = {
 export const SHIFT_OPTIONS = [
   { value: 'matutino', label: 'Matutino' },
   { value: 'vespertino', label: 'Vespertino' },
-  { value: 'integral', label: 'Integral' },
   { value: 'sem-preferencia', label: 'Sem preferência' },
 ];
 
