@@ -24,7 +24,7 @@ export function ScholarshipTestBanner() {
             <div>
               <p className="label-mono text-xs text-gold-300">Novidade</p>
               <h2 className="font-display text-lg font-semibold text-white sm:text-xl">
-                Teste Bolsa {new Date().getFullYear() + 1} — inscrições abertas
+                Teste Bolsa {SCHOLARSHIP_TEST.schoolYear} — inscrições abertas
               </h2>
               <p className="mt-1 flex items-center justify-center gap-1.5 text-sm text-white/60 sm:justify-start">
                 <CalendarClock className="h-4 w-4 shrink-0" />

@@ -10,6 +10,7 @@ import { DeferredSection } from '@/components/ui';
 // próprio arquivo, só as 5 realmente usadas de imediato entram no chunk
 // eager da Home.
 import { Hero } from '@/components/sections/Hero';
+import { BackToSchoolNotice } from '@/components/sections/BackToSchoolNotice';
 import { ScholarshipTestBanner } from '@/components/sections/ScholarshipTestBanner';
 import { Differentials } from '@/components/sections/Differentials';
 import { About } from '@/components/sections/About';
@@ -61,6 +62,7 @@ export default function Home() {
         volta assim que tivermos depoimentos confirmados pela instituição.
       */}
       <Hero />
+      <BackToSchoolNotice />
       <ScholarshipTestBanner />
       <Differentials />
       <About />
