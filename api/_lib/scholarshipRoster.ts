@@ -77,11 +77,12 @@ export function buildScholarshipRosterPdf(entries: ScholarshipRosterEntry[]): Bu
     doc.setFont('helvetica', 'normal');
     doc.setFontSize(10);
     doc.setTextColor(120);
-    doc.text(
+    const subtitle = doc.splitTextToSize(
       `${SITE.name} — ${SCHOLARSHIP_TEST.date}, das ${SCHOLARSHIP_TEST.time}. ${SCHOLARSHIP_TEST.location}.`,
-      marginX,
-      y,
+      pageWidth - marginX * 2,
     );
+    doc.text(subtitle, marginX, y);
+    y += 14 * (subtitle.length - 1);
     doc.text(`Total de inscritos: ${entries.length}`, marginX, (y += 14));
     doc.setTextColor(0);
     y += 22;
